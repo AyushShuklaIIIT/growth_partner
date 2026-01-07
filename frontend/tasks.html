@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/api.js" defer></script>
+    <script src="js/tasks.js" defer></script>
+  </head>
+  <body>
+    <div class="sidebar">
+      <h2 style="color: var(--accent-green)">Growth Partner</h2>
+      <a href="index.html" class="nav-link">Dashboard</a>
+      <a href="tasks.html" class="nav-link active">Task Manager</a>
+      <a href="progress.html" class="nav-link">Progress</a>
+      <a href="game.html" class="nav-link">Game Zone</a>
+    </div>
+
+    <div class="main-content">
+      <h1>Task Manager</h1>
+
+      <div class="card" style="margin-bottom: 30px">
+        <h3>Add New Mission</h3>
+
+        <div style="margin-bottom: 15px">
+          <label
+            for="task-title"
+            style="display: block; color: var(--text-muted); margin-bottom: 5px"
+            >Mission Title</label
+          >
+          <input
+            type="text"
+            id="task-title"
+            placeholder="e.g., Complete Math Assignment"
+            style="width: 100%; box-sizing: border-box"
+          />
+        </div>
+
+        <div style="display: flex; gap: 20px">
+          <div style="flex: 1">
+            <label
+              for="task-priority"
+              style="
+                display: block;
+                color: var(--text-muted);
+                margin-bottom: 5px;
+              "
+              >Priority Level</label
+            >
+            <select id="task-priority" style="width: 100%">
+              <option value="High">🔴 High Priority</option>
+              <option value="Medium" selected>🟠 Medium</option>
+              <option value="Low">🔵 Low Priority</option>
+            </select>
+          </div>
+
+          <div style="flex: 1">
+            <label
+              for="task-deadline"
+              style="
+                display: block;
+                color: var(--text-muted);
+                margin-bottom: 5px;
+              "
+              >Deadline (Optional)</label
+            >
+            <input type="date" id="task-deadline" style="width: 100%" />
+          </div>
+        </div>
+
+        <button
+          class="btn-primary"
+          onclick="createFullTask()"
+          style="margin-top: 20px; width: 100%"
+        >
+          Add Mission
+        </button>
+      </div>
+
+      <div id="full-task-list"></div>
+    </div>
+  </body>
+</html>

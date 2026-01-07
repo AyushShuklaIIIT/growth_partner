@@ -1,15 +1,13 @@
 from flask import Blueprint, jsonify
 from database.db import SessionLocal
-from database.models import Task
-from services.progress_service import calculate_progress
+from services.progress_service import get_analytics_data
 
 progress_bp = Blueprint("progress", __name__)
 
-@progress_bp.route("/progress", methods=["GET"])
-def progress():
+@progress_bp.route("/analytics", methods=["GET"])
+def analytics():
     db = SessionLocal()
-    tasks = db.query(Task).all()
-    value = calculate_progress(tasks)
+    data = get_analytics_data(db)
     db.close()
 
-    return jsonify({"progress": value})
+    return jsonify(data)

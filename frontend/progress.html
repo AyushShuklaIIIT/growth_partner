@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Progress Analytics</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="js/api.js" defer></script>
+    <script src="js/progress.js" defer></script>
+</head>
+<body>
+    <div class="sidebar">
+        <h2 style="color:var(--accent-green)">Growth Partner</h2>
+        <a href="index.html" class="nav-link">Dashboard</a>
+        <a href="tasks.html" class="nav-link">Task Manager</a>
+        <a href="progress.html" class="nav-link active">Progress</a>
+        <a href="game.html" class="nav-link">Game Zone</a>
+    </div>
+
+    <div class="main-content">
+        <h1>Analytics & Growth</h1>
+
+        <div class="grid-container">
+            <div class="card">
+                <h3>Productivity Score</h3>
+                <div class="chart-wrapper">
+                    <canvas id="productivityChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>This Week vs Last Week</h3>
+                <div class="chart-wrapper">
+                    <canvas id="comparisonChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Consistency Graph (Tasks Completed)</h3>
+            <div class="chart-wrapper" style="height: 200px;">
+                <canvas id="lineChart"></canvas>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

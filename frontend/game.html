@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Game Zone</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/api.js" defer></script>
+    <script src="js/game.js" defer></script>
+</head>
+<body>
+    <div class="sidebar">
+        <h2 style="color:var(--accent-green)">Growth Partner</h2>
+        <a href="index.html" class="nav-link">Dashboard</a>
+        <a href="tasks.html" class="nav-link">Task Manager</a>
+        <a href="progress.html" class="nav-link">Progress</a>
+        <a href="game.html" class="nav-link active">Game Zone</a>
+    </div>
+
+    <div class="main-content">
+        <h1>Player Profile</h1>
+
+        <div class="grid-container">
+            <div class="card" style="text-align:center;">
+                <h2>Level <span id="game-level">1</span></h2>
+                <p style="color:var(--text-muted)">Novice Achiever</p>
+            </div>
+            <div class="card">
+                <h3>XP Progress</h3>
+                <div class="bar-container" style="height: 25px;">
+                    <div class="bar-fill xp-fill" id="game-xp-bar" style="width: 50%"></div>
+                </div>
+                <p style="text-align: right; margin-top: 5px;">50 / 100 XP</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Achievements & Badges</h3>
+            <div class="badge-grid" id="badge-container">
+                <div class="badge unlocked" title="First Task">🏆</div>
+                <div class="badge" title="Level 5 Reached">⭐</div>
+                <div class="badge" title="7 Day Streak">🔥</div>
+                <div class="badge" title="Task Master (100 Tasks)">⚔️</div>
+                <div class="badge" title="Perfect Week">🛡️</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

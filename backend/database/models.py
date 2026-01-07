@@ -1,5 +1,5 @@
 from sqlalchemy import Column, Integer, String, Boolean, DateTime
-from datetime import datetime
+from datetime import datetime, timezone
 from .db import Base
 
 class Task(Base):
@@ -9,7 +9,10 @@ class Task(Base):
     title = Column(String, nullable=False)
     completed = Column(Boolean, default=False)
     xp = Column(Integer, default=10)
-    created_at = Column(DateTime, default=datetime.utcnow)
+    priority = Column(String, default="Medium")
+    deadline = Column(DateTime, nullable=True)
+    completed_at = Column(DateTime, nullable=True)
+    created_at = Column(DateTime, default=datetime.now(timezone.utc))
 
 
 class GameState(Base):
